@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { useSession } from "@/lib/auth-client"
 import {
   IconCamera,
@@ -153,11 +152,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const userData = session?.user ? {
     name: session.user.name || "User",
     email: session.user.email,
-    avatar: session.user.image || "/codeguide-logo.png",
+    avatar: session.user.image || "/stroomp-logo.png",
   } : {
     name: "Guest",
     email: "guest@example.com", 
-    avatar: "/codeguide-logo.png",
+    avatar: "/stroomp-logo.png",
   }
 
   return (
@@ -170,8 +169,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
               <Link href="/">
-                <Image src="/codeguide-logo.png" alt="CodeGuide" width={32} height={32} className="rounded-lg" />
-                <span className="text-base font-semibold font-parkinsans">CodeGuide</span>
+                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
+                <span className="text-base font-semibold font-parkinsans">Stroomp</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

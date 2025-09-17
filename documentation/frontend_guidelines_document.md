@@ -1,6 +1,10 @@
-# Frontend Guideline Document
+# Frontend Guidelines Document: Stroomp Livestreaming Platform
 
-This document explains, in simple terms, how the frontend of the `codeguide-starter` project is structured, styled, and built. Anyone—technical or not—can read this and understand which tools are used, how components fit together, and what practices keep the app fast, reliable, and easy to maintain.
+---
+
+## 1. Purpose
+
+This document explains, in simple terms, how the frontend of the `Stroomp Livestreaming Platform` is structured, styled, and built. Anyone—technical or not—can read this and understand which tools are used, how components fit together, and what practices keep the app fast, reliable, and easy to maintain.
 
 ---
 
@@ -166,15 +170,8 @@ These steps ensure fast page loads and smooth interactions.
 
 ---
 
-## 9. Conclusion and Overall Frontend Summary
+## 9. Conclusion
 
-The `codeguide-starter` frontend is built on modern, well-established tools—Next.js, React, and TypeScript—and follows clear principles around usability, accessibility, and maintainability. Its file-based structure, component-driven approach, and CSS-variable theming keep things organized and consistent.
+The `Stroomp Livestreaming Platform` frontend is built on modern, well-established tools—Next.js, React, and TypeScript—and follows clear principles around usability, accessibility, and maintainability. Its file-based structure, component-driven approach, and CSS-variable theming keep things organized and consistent.
 
-Key takeaways:
-- **Scalable Structure**: Add new features by creating new folders under `app/` without touching a central router.
-- **Component Reuse**: Shared UI pieces live in one place, making updates quick and error-free.
-- **Simple Styling**: Global and section-specific CSS, underpinned by CSS variables, ensures a unified look.
-- **Smooth Performance**: Next.js automatic optimizations plus best practices like lazy loading and caching.
-- **Quality Assurance**: A testing plan that covers unit, integration, and E2E scenarios, enforced by CI.
-
-With these guidelines, any developer coming into the project can understand how the pieces fit together, how to follow existing patterns, and how to keep the app fast, reliable, and easy to grow.
+By adhering to these guidelines, the team ensures that every new feature or page added to the platform aligns with the established patterns, maintains high performance, and provides an excellent user experience for both streamers and viewers.

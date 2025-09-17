@@ -1,6 +1,6 @@
-# Codeguide Starter Fullstack
+# Stroomp - Livestreaming Platform
 
-A modern web application starter template built with Next.js 15, featuring authentication, database integration, and dark mode support.
+A modern livestreaming platform built with Next.js 15, featuring real-time streaming, chat, crypto donations, and streamer dashboards.
 
 ## Tech Stack
 
@@ -18,14 +18,13 @@ A modern web application starter template built with Next.js 15, featuring authe
 Before you begin, ensure you have the following:
 - Node.js 18+ installed
 - Docker and Docker Compose (for database setup)
-- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
 
 ## Getting Started
 
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd codeguide-starter-fullstack
+   cd stroomp-stream
    ```
 
 2. **Install dependencies**
@@ -102,27 +101,41 @@ NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 
 ## Features
 
-- 🔐 Authentication with Better Auth (email/password)
-- 🗄️ PostgreSQL Database with Drizzle ORM
-- 🎨 40+ shadcn/ui components (New York style)
-- 🌙 Dark mode with system preference detection
-- 🚀 App Router with Server Components and Turbopack
-- 📱 Responsive design with TailwindCSS v4
-- 🎯 Type-safe database operations
-- 🔒 Modern authentication patterns
-- 🐳 Full Docker support with multi-stage builds
-- 🚀 Production-ready deployment configuration
+- 🔴 **Livestreaming functionality**: Streamers can start and stop broadcasts; viewers can watch live streams
+- 💬 **Real-time chat**: Between viewers and streamers
+- 💰 **Crypto-based donations/gifts**: Viewers can support streamers with cryptocurrency
+- 👤 **User/Streamer profiles**: Customizable profiles for all users
+- 📊 **Streamer dashboard**: Stats (viewer count, total donations, history of streams)
+- 🔐 **Authentication**: Secure login / register with email and password
+- 🎨 **Responsive, clean modern UI**: Built with Tailwind CSS and shadcn/ui
+- 🐳 **Docker support**: For ease of deployment and environment consistency
+- 🌙 **Dark mode**: With system preference detection
 
 ## Project Structure
 
 ```
-codeguide-starter-fullstack/
+stroomp-stream/
 ├── app/                        # Next.js app router pages
-│   ├── globals.css            # Global styles with dark mode
-│   ├── layout.tsx             # Root layout with providers
-│   └── page.tsx               # Main page
+│   ├── api/                   # API routes
+│   │   ├── auth/             # Authentication API
+│   │   ├── stream/           # Stream API
+│   │   ├── chat/             # Chat API
+│   │   ├── donation/         # Donation API
+│   │   ├── profile/          # Profile API
+│   │   └── dashboard/        # Dashboard API
+│   ├── dashboard/            # Dashboard pages
+│   ├── streams/              # Streams listing page
+│   ├── stream/               # Stream detail page
+│   ├── sign-in/              # Sign in page
+│   ├── sign-up/              # Sign up page
+│   ├── globals.css           # Global styles with dark mode
+│   ├── layout.tsx            # Root layout with providers
+│   └── page.tsx              # Main page
 ├── components/                # React components
-│   └── ui/                    # shadcn/ui components (40+)
+│   ├── livestream-player.tsx # Livestream player component
+│   ├── streamer-dashboard.tsx # Streamer dashboard component
+│   ├── user-profile.tsx      # User profile component
+│   └── ui/                   # shadcn/ui components (40+)
 ├── db/                        # Database configuration
 │   ├── index.ts              # Database connection
 │   └── schema/               # Database schemas
@@ -131,6 +144,7 @@ codeguide-starter-fullstack/
 ├── hooks/                     # Custom React hooks
 ├── lib/                       # Utility functions
 │   ├── auth.ts               # Better Auth configuration
+│   ├── auth-client.ts        # Better Auth client
 │   └── utils.ts              # General utilities
 ├── auth-schema.ts            # Authentication schema
 ├── docker-compose.yml        # Docker services configuration
@@ -141,12 +155,40 @@ codeguide-starter-fullstack/
 
 ## Database Integration
 
-This starter includes modern database integration:
+This application includes modern database integration:
 
 - **Drizzle ORM** for type-safe database operations
 - **PostgreSQL** as the database provider
 - **Better Auth** integration with Drizzle adapter
 - **Database migrations** with Drizzle Kit
+- **Custom schemas** for streams, chat, donations, profiles, and stats
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/sign-in` - Sign in user
+- `POST /api/auth/sign-up` - Sign up user
+- `GET /api/auth/session` - Get current user session
+
+### Streams
+- `POST /api/stream` - Create a new stream
+- `PUT /api/stream` - Update stream status (start/stop)
+- `GET /api/stream` - Get streams (with query parameters for filtering)
+
+### Chat
+- `POST /api/chat` - Send a chat message
+- `GET /api/chat` - Get chat messages for a stream
+
+### Donations
+- `POST /api/donation` - Process a donation
+- `GET /api/donation` - Get donations (with query parameters for filtering)
+
+### Profiles
+- `POST /api/profile` - Create/update user profile
+- `GET /api/profile` - Get user profile
+
+### Dashboard
+- `GET /api/dashboard` - Get dashboard data for authenticated user
 
 ## Development Commands
 
@@ -230,7 +272,7 @@ npm run db:dev
 1. **Clone and setup on your server:**
    ```bash
    git clone <your-repo>
-   cd codeguide-starter-fullstack
+   cd stroomp-stream
    cp .env.example .env
    ```
 
@@ -256,10 +298,10 @@ npm run db:dev
 1. **Build and push image:**
    ```bash
    # Build the image
-   docker build -t your-registry/codeguide-starter-fullstack:latest .
+   docker build -t your-registry/stroomp-stream:latest .
    
    # Push to registry
-   docker push your-registry/codeguide-starter-fullstack:latest
+   docker push your-registry/stroomp-stream:latest
    ```
 
 2. **Deploy using your cloud provider's container service**
@@ -314,16 +356,6 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD curl -f http://localhost:3000/api/health || exit 1
 ```
 
-## AI Coding Agent Integration
-
-This starter is optimized for AI coding agents:
-
-- **Clear file structure** and naming conventions
-- **TypeScript integration** with proper type definitions
-- **Modern authentication** patterns
-- **Database schema** examples
-
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
-# codeguide-starter-fullstack
